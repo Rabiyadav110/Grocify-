@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocify Website</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
+    <link rel="shortcut icon" href="favicon.PNG" type="image" >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+</head>
+<body>
+<!--header section-->    
+    <header class="header">
+        <a href="#" class="logo"><i class="fa fa-shopping-basket" aria-hidden="true"></i> grocify </a>
+    <nav class="navbar">
+        <a href="#home">home</a>
+        <a href="#features">features</a>
+        <a href="#products">products</a>
+        <a href="#categories">categories</a>
+        <a href="#review">review</a>
+        
+
+
+    </nav> 
+    
+    <div class ="icons">
+        <div class="fa fa-bars" id="menu-btn"></div>
+        <div class="fa fa-search" id="search-btn"></div>
+        <div class="fa fa-shopping-cart" id="shopping-cart-btn"></div>
+        <div class="fa fa-user" id="login-btn"></div>
+    </div>
+  
+  <form class="search-form">
+    <input type="search" id="search-box" placeholder="Search Here .....">
+    <label for="search-box" class="fa fa-search"></label>
+  </form>
+
+
+  <div class="shopping-cart">
+    <div class=" box">
+        <i class ="fa fa-trash"></i>
+        <img src="https://png.pngtree.com/png-clipart/20240310/original/pngtree-sweet-mango-fruit-png-png-image_14554102.png">
+        <div class="content">
+            <h3>Mango</h3>
+            <span class="fa fa-inr" id="price">50/-</span>
+            <span class="quantity">Qty : 1 kg</span>
+        </div>
+    </div>
+    <div class=" box">
+        <i class ="fa fa-trash"></i>
+        <img src="data:image/jpeg;base64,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">
+        <div class="content">
+            <h3>Onion</h3>
+            <span class="fa fa-inr" id="price">80/-</span>
+            <span class="quantity">Qty : 1 kg</span>
+        </div>
+
+    </div>
+    
+    <div class=" box">
+        <i class ="fa fa-trash"></i>
+        <img src="data:image/jpeg;base64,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">
+        <div class="content">  
+            <h3>Egg</h3>
+            <span class="fa fa-inr" id="price">100/-</span>
+            <span class="quantity">Qty : 23 Pcs </span>
+        </div>
+    </div>
+
+    <div class="total" > total : <i class ="fa fa-inr"></i> 220/- </div>
+    <a href="#" class="btn"> Order </a>
+    </div>
+</div>
+
+<form action="#" class="login-form">
+    <h3>login now</h3>
+    <input type="email" placeholder="your email" class="box">
+    <input type="password" placeholder="your password" class="box">
+
+<p>Forget Your Password<a href="#"> Click Here </a> </p>
+<p>Don't Have Account <a href="#"> Create Now </a> </p>
+
+    <input type="submit" value="Login" class="btn">
+
+
+</form>
+</header>
+<!--header section-->
+
+<!--banner section-->
+
+<section class="home" id="home">
+    <div class="content">
+        <h3>Fresh And <span>Organic</span> Products For You </h3>
+        <p>This Website Is Desgined By Rabi Yadav. </p>
+
+        <a href="#" class="btn">Shop Now</a>
+    </div>
+
+</section>
+
+<!--banner section-->
+
+<!--feature section-->
+<section class="features" id="features">
+    <h1 class="heading"> Our <span> Features </span> </h1>
+
+    <div class="box-container">
+        <div class="box">
+            <img src="feature-img-1.png">
+            <h3>Fresh And Organic</h3>
+            <p>Food and Vegetables are fresh available in our grocify. </p>
+
+            <a href="#" class="btn">Read More</a>
+        </div>
+         <div class="box">
+            <img src="feature-img-2.png">
+            <h3>Free Home Delivery </h3>
+            <p>Food and Vegetables are fast delivery at your home in our grocify. </p>
+
+            <a href="#" class="btn">Read More</a>
+        </div>
+         <div class="box">
+            <img src="feature-img-3.png">
+            <h3>Easy Payments</h3>
+            <p>Payment Method are Easily Pay by Cash , Debit Card , Credit Card and online in our grocify. </p>
+
+            <a href="#" class="btn">Read More</a>
+        </div>
+    </div>
+</section>
+<!--feature section-->
+<!--products section-->
+<section class="products" id ="products">
+    <h1 class="heading">our <span> products </span></h1>
+    <div class="swiper products-slider">
+        <div class="wrapper">
+            <div class="swiper-slide box" >
+                <img src="product-1.png">
+                <h1>fresh orange</h1>
+                <div class= "price"><i class="fa fa-inr">50</i>/- -- <i class="fa fa-inr">100</i>/- </div>
+                <div class="stars">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star-half"></i>
+                </div>
+                <a href="" class="btn">add to cart</a>
+            </div>
+                        <div class="swiper-slide box" >
+                <img src="product-2.png">
+                <h1>fresh onion</h1>
+                <div class= "price"> <i class="fa fa-inr">50</i>/- -- <i class="fa fa-inr">100</i>/--</div>
+                <div class="stars">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star-half"></i>
+                </div>
+                <a href="" class="btn">add to cart</a>
+            </div>
+
+                        <div class="swiper-slide box" >
+                <img src="product-3.png">
+                <h1>fresh meat</h1>
+                <div class= "price"> <i class="fa fa-inr">50</i>/- -- <i class="fa fa-inr">100</i>/-</div>
+                <div class="stars">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star-half"></i>
+                </div>
+                <a href="" class="btn">add to cart</a>
+            </div>
+                        
+        </div>
+    </div>
+
+
+
+
+        <div class="swiper products-slider">
+        <div class="wrapper">
+            <div class="swiper-slide box" >
+                <img src="product-5.png">
+                <h1> fresh potato </h1>
+                <div class= "price"><i class="fa fa-inr">50</i>/- -- <i class="fa fa-inr">100</i>/- </div>
+                <div class="stars">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star-half"></i>
+                </div>
+                <a href="" class="btn">add to cart</a>
+            </div>
+                        <div class="swiper-slide box" >
+                <img src="product-6.png">
+                <h1> fresh avocado </h1>
+                <div class= "price"> <i class="fa fa-inr">50</i>/- -- <i class="fa fa-inr">100</i>/-</div>
+                <div class="stars">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star-half"></i>
+                </div>
+                <a href="" class="btn">add to cart</a>
+            </div>
+
+                        <div class="swiper-slide box" >
+                <img src="product-7.png">
+                <h1> fresh carrot </h1>
+                <div class= "price"><i class="fa fa-inr">50</i>/- -- <i class="fa fa-inr">100</i>/-</div>
+                <div class="stars">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star-half"></i>
+                </div>
+                <a href="" class="btn">add to cart</a>
+            </div>
+                    
+        </div>
+    </div>
+<!--products section-->
+
+<!--product categories-->
+<section class="categories" id="categories">
+    <h1 class="heading">product <span>categories</span></h1>
+
+    <div class="box-container">
+        <div class="box">
+            <img src="cat-1.png">
+            <h3>Vegetables</h3>
+            <p>upto 45% off</p>
+            <a href="#" class="btn">shop now</a>
+        </div>
+
+                <div class="box">
+            <img src="cat-2.png">
+            <h3>fruits</h3>
+            <p>upto 55% off</p>
+            <a href="#" class="btn">shop now</a>
+        </div>
+
+        <div class="box">
+            <img src="cat-3.png">
+            <h3>diary product</h3>
+            <p>upto 45% off</p>
+            <a href="#" class="btn">shop now</a>
+        </div>
+        <div class="box">
+            <img src="cat-4.png">
+            <h3>fresh meat</h3>
+            <p>upto 45% off</p>
+            <a href="#" class="btn">shop now</a>
+        </div>
+
+             
+    </div>
+</section>
+<!--product categories-->
+
+<!--customer review-->
+<section class="review" id="review">
+    <h1 class="heading">customer's<span>reviews</span></h1>
+
+    <div class="review-slider">
+        <div class="wrapper">
+            <div class="box">
+                <img src="pic-1.jpg">
+                <p>A wide variety of products is available, including fresh produce, packaged goods, and personal care items. However, stock availability can be inconsistent—popular items may go out of stock quickly, which can be frustrating if you're relying on the platform for essentials.</p>
+                <h3>Rishi sharma </h3>
+                <div class="stars">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star-half"></i>
+                </div>
+            </div>
+
+                     <div class="box">
+                <img src="pic-2.jpg">
+                <p>A wide variety of products is available, including fresh produce, packaged goods, and personal care items. However, stock availability can be inconsistent—popular items may go out of stock quickly, which can be frustrating if you're relying on the platform for essentials.</p>
+                <h3>Ritu saxena </h3>
+                <div class="stars">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star-half"></i>
+                </div>
+            </div>
+                        <div class="box">
+                <img src="pic-3.jpg">
+                <p>Product variety is generally good, covering both fresh and packaged items, although occasional stock shortages may occur. Pricing is competitive, and regular discounts or offers add value for customers.</p>
+                <h3>jitesh kumar</h3>
+                <div class="stars">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star-half"></i>
+                </div>
+            </div>
+            <div class="box">
+                <img src="pic-4.jpg">
+                <p>Product variety is generally good, covering both fresh and packaged items, although occasional stock shortages may occur. Pricing is competitive, and regular discounts or offers add value for customers.</p>
+                <h3>Arpita tiwari</h3>
+                <div class="stars">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star-half"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!--customer review-->
+
+<!--footer section-->
+<section class="footer">
+    <div class="box-container">
+        <div class="box">
+            <h3>  Grocify <i class="fa fa-shopping-basket"></i> </h3>
+            <p>this website is selling fresh fruits , vegetables , dairy products.feel free to follow us on our social media handles all the links are given below .</p>
+            <div class="share">
+                
+                <a href="#" class="fa fa-facebook"></a>
+                <a href="#" class="fa fa-instagram"></a>
+                <a href="#" class="fa fa-twitter"></a>
+                <a href="#" class="fa fa-linkedin"></a>
+            </div>
+        </div>
+
+        <div class="box">
+            <h3> contact info  </h3>
+            <a href="#" class="links"> <i class="fa fa-phone"></i> +91- 9457363567 </a>
+            <a href="#" class="links"> <i class="fa fa-envelope"></i> grocify567@gmail.com </a>
+            <a href="#" class="links"> <i class="fa fa-map-marker"></i> rz-20 , raj nagar part-1 , south west delhi </a>
+            </div>
+
+
+        <div class="box">
+            <h3> quick links   </h3>
+            <a href="#home" class="links"> <i class="fa fa-arrow-right"></i> home </a>
+            <a href="#features" class="links"> <i class="fa fa-arrow-right"></i> features </a>
+            <a href="#products" class="links"> <i class="fa fa-arrow-right"></i> products </a>
+            <a href="#categories" class="links"> <i class="fa fa-arrow-right"></i> categories </a>
+            <a href="#review" class="links"> <i class="fa fa-arrow-right"></i> review </a>
+
+        </div>
+
+        <div class="box">
+            <h3> newsletter  </h3>
+            <p> subscribe for latest updates .</p>
+            <input type="email" placeholder="Your Email" class="email">
+            <input type="submit" value="Subscribe" class="btn">
+
+            <img src="payment.png" class="payment-img">
+           
+
+        </div>
+    </div>
+
+    <div class="credit">
+       Created by <span>Rabi Yadav</span> | All Rights Reserved 
+    </div>
+</section>
+<!--footer section-->
+
+
+</section>
+
+
+    <script src="scrpit.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+</body>
+</html>
